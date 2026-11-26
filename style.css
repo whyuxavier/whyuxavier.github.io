@@ -15,17 +15,17 @@
   --text: #23242e;
   --text-2: #43465a;
   --muted: #676a7d;
-  --accent: #6f8ad6;
-  --accent-strong: #5b77c7;
+  --accent: #7c82d9;
+  --accent-strong: #686ec9;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(111, 138, 214, .14);
+  --accent-soft: rgba(124, 130, 217, .14);
   --blue: #4fae93;             /* другорядний акцент: м'ятний / успіх */
   --blue-soft: rgba(143, 209, 189, .22);
   --mint: #8fd1bd;
   --star: #d9aa3c;             /* золотий */
   --danger: #d0566a;
 
-  --c-edu: #6f8ad6;
+  --c-edu: #7c82d9;
   --c-games: #d9aa3c;
   --c-tools: #4fae93;
   --c-other: #9a9caf;
@@ -52,17 +52,17 @@
   --text: #e6e7ef;
   --text-2: #c4c6d3;
   --muted: #9a9caf;
-  --accent: #8fa6ee;
-  --accent-strong: #a9bbf3;
+  --accent: #a7a6f0;
+  --accent-strong: #bdbcf5;
   --accent-ink: #14161c;
-  --accent-soft: rgba(143, 166, 238, .16);
+  --accent-soft: rgba(167, 166, 240, .16);
   --blue: #6fcbb8;
   --blue-soft: rgba(111, 203, 184, .14);
   --mint: #6fcbb8;
   --star: #f0c96a;
   --danger: #ff8a9a;
 
-  --c-edu: #8fa6ee;
+  --c-edu: #a7a6f0;
   --c-games: #f0c96a;
   --c-tools: #6fcbb8;
   --c-other: #9a9caf;
@@ -143,8 +143,8 @@ button, input, select { font: inherit; color: inherit; }
   font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer;
   transition: background-color .15s, border-color .15s, color .15s, transform .15s;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: var(--accent-strong); }
+.btn-primary { background: linear-gradient(150deg, #cdbff0, #8fd1bd); color: #2e2638; box-shadow: 0 8px 18px rgba(124, 130, 217, .28); }
+.btn-primary:hover { background: linear-gradient(150deg, #c1b2ee, #7ec8b2); }
 .btn-ghost { border-color: var(--border-strong); color: var(--text); background: transparent; }
 .btn-ghost:hover { background: var(--surface-2); }
 .btn-sm { min-height: 34px; padding: 0 12px; font-size: .88rem; border-radius: var(--radius-sm); }
