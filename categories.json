@@ -9,15 +9,15 @@
   },
 
   "projects": {
+      "it-maysternia": {
+      "category": "education",
+      "featured": true
+    },
     "learn-python": {
       "category": "education",
       "featured": true
     },
     "learn-web": {
-      "category": "education",
-      "featured": true
-    },
-    "it-maysternia": {
       "category": "education",
       "featured": true
     },
