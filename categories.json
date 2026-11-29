@@ -11,13 +11,15 @@
   "projects": {
     "it-maysternia": {
     "category": "education",
-    "featured": true
+    "featured": true,
     },
     "takt-type":{
-    "category":"other"
+      "category":"other",
+      "featured": true,
     },
     "tochka-svyatkuvannya": {
-      "category":"other"
+      "category":"other",
+      "featured": true,
     },
   },
 
