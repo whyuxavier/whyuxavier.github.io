@@ -10,17 +10,17 @@
 
   "projects": {
     "it-maysternia": {
-    "category": "education",
-    "featured": true,
+      "category": "education",
+      "featured": true
     },
-    "takt-type":{
-      "category":"other",
-      "featured": true,
+    "takt-type": {
+      "category": "other",
+      "featured": true
     },
     "tochka-svyatkuvannya": {
-      "category":"other",
-      "featured": true,
-    },
+      "category": "other",
+      "featured": true
+    }
   },
 
   "keywords": {
