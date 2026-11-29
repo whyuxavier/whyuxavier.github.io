@@ -9,66 +9,16 @@
   },
 
   "projects": {
-      "it-maysternia": {
-      "category": "education",
-      "featured": true
-    },
-    "learn-python": {
-      "category": "education",
-      "featured": true
-    },
-    "learn-web": {
-      "category": "education",
-      "featured": true
-    },
-    "it-compass": {
-      "category": "education",
-      "featured": true
-    },
-    "it-alias": {
-      "category": "games",
-      "featured": true
-    },
-    "data-analysis-quest": {
-      "category": "education",
-      "featured": false
-    },
-    "cyber-tournament": {
-      "category": "tools",
-      "featured": false
-    },
-    "pixelka": {
-      "category": "tools",
-      "featured": true
-    },
-    "bor_alert": {
-      "category": "other",
-      "featured": false
-    },
-    "ai-invaders": {
-      "category": "games"
-    },
-    "server-room": {
-      "category": "games"
-    },
-    "minesweeper": {
-      "category": "games"
-    },
-    "key-puzzle":{
-      "category": "education"
-    },
-    "bug-storm": {
-      "category": "games"
-    },
-    "ghost-in-html": {
-      "category": "games"
-    },
-    "pc-trainer": {
-      "category": "education"
+    "it-maysternia": {
+    "category": "education",
+    "featured": true
     },
     "takt-type":{
+    "category":"other"
+    },
+    "tochka-svyatkuvannya": {
       "category":"other"
-    }
+    },
   },
 
   "keywords": {
