@@ -13,6 +13,10 @@
       "category": "education",
       "featured": true
     },
+    "pc-transfer": {
+    "category": "other",
+    "featured": true
+    },
     "takt-type": {
       "category": "other",
       "featured": false
