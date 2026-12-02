@@ -23,11 +23,85 @@
   const MAX_PAGES_LOOKUPS = 15;  // скільки запитів до Pages API дозволено за одне оновлення
   const THEME_KEY = 'portfolio-theme';
 
+  const LANG_KEY = 'portfolio-lang';
+
+  /* ---------------- Мови інтерфейсу ----------------
+     Основна мова — англійська. Українська вмикається кнопкою в шапці
+     або автоматично, якщо мова браузера українська (чи російська). */
+  const I18N = {
+    en: {
+      locale: 'en-GB',
+      'cat.education': 'Education', 'cat.games': 'Games', 'cat.tools': 'Tools', 'cat.other': 'Other',
+      star: ['star', 'stars'],
+      catManual: 'Category set manually', catAuto: 'Category detected automatically',
+      starHint: 'You can star the project on its GitHub page',
+      starsAria: (s, n) => `${s} on GitHub. Open repository ${n}`,
+      updatedAt: (d) => `Updated ${d}`,
+      openDemoAria: (t) => `${t} — open demo (new tab)`,
+      openRepoAria: (t) => `${t} — open GitHub repository (new tab)`,
+      demoAria: (t) => `Open demo ${t} (new tab)`, codeAria: (t) => `Source code of ${t} on GitHub (new tab)`,
+      open: 'Open', code: 'Code', noDesc: 'No description',
+      emptyNoneT: 'No public projects yet', emptyNoneP: 'As soon as a public repository appears on GitHub, it will show up here.',
+      emptyT: 'Nothing found', inCat: (c) => `in “${c}”`, emptyP: (p) => `No projects match ${p}.`, reset: 'Reset filters',
+      errRate: (w) => `GitHub API rate limit reached (60 requests per hour without sign-in).${w}`,
+      rateAt: (t) => ` The limit resets at ${t}.`, rateLater: ' Please try again a little later.',
+      errNet: 'No connection to GitHub. Check your internet and try again.', errTimeout: 'GitHub is taking too long to respond. Try again.',
+      errNotFound: (u) => `GitHub user “${u}” not found.`, errFormat: 'GitHub returned unexpected data.',
+      errHttp: (c) => `GitHub returned an error (code ${c}).`, errDefault: 'Could not load data from GitHub.',
+      starsTotal: 'Total stars on GitHub', starsTotalSr: (n, f) => ` ${f} on GitHub in total`,
+      dataAt: (w) => ` (data ${w})`, refresh: (w) => `Refresh data from GitHub${w}`, retry: 'Try again',
+      staleNotice: (m, w) => `Could not refresh the data. ${m} Showing the saved version (${w}).`,
+      loadFail: 'Could not load projects', allOn: 'All repositories are also available ', onGh: 'on GitHub',
+      at: (t) => `at ${t}`, themeDark: 'Switch to dark theme', themeLight: 'Switch to light theme',
+      tip: 'Tip of the day', joke: 'IT joke',
+      langBtn: 'UA', langAria: 'Українська версія', langTitle: 'Українська',
+    },
+    uk: {
+      locale: 'uk-UA',
+      'cat.education': 'Освіта', 'cat.games': 'Ігри', 'cat.tools': 'Інструменти', 'cat.other': 'Інше',
+      star: { one: 'зірка', few: 'зірки', many: 'зірок', other: 'зірки' },
+      catManual: 'Категорію задано вручну', catAuto: 'Категорію визначено автоматично',
+      starHint: 'Поставити зірку можна на сторінці репозиторію на GitHub',
+      starsAria: (s, n) => `${s} на GitHub. Відкрити репозиторій ${n}`,
+      updatedAt: (d) => `Оновлено ${d}`,
+      openDemoAria: (t) => `${t} — відкрити демо (нова вкладка)`,
+      openRepoAria: (t) => `${t} — відкрити репозиторій на GitHub (нова вкладка)`,
+      demoAria: (t) => `Відкрити демо ${t} (нова вкладка)`, codeAria: (t) => `Вихідний код ${t} на GitHub (нова вкладка)`,
+      open: 'Відкрити', code: 'Код', noDesc: 'Опис проєкту відсутній',
+      emptyNoneT: 'Публічних проєктів поки немає', emptyNoneP: 'Щойно на GitHub з’явиться публічний репозиторій, він буде тут.',
+      emptyT: 'Нічого не знайдено', inCat: (c) => `у категорії «${c}»`, emptyP: (p) => `Немає проєктів, що відповідають запиту ${p}.`, reset: 'Скинути фільтри',
+      errRate: (w) => `Вичерпано ліміт запитів до GitHub API (60 на годину без авторизації).${w}`,
+      rateAt: (t) => ` Ліміт оновиться о ${t}.`, rateLater: ' Спробуйте трохи пізніше.',
+      errNet: 'Немає з’єднання з GitHub. Перевірте інтернет і спробуйте ще раз.', errTimeout: 'GitHub відповідає занадто довго. Спробуйте ще раз.',
+      errNotFound: (u) => `Користувача GitHub «${u}» не знайдено.`, errFormat: 'GitHub повернув неочікувані дані.',
+      errHttp: (c) => `GitHub повернув помилку (код ${c}).`, errDefault: 'Не вдалося завантажити дані з GitHub.',
+      starsTotal: 'Зірок на GitHub разом', starsTotalSr: (n, f) => ` ${f} на GitHub разом`,
+      dataAt: (w) => ` (дані ${w})`, refresh: (w) => `Оновити дані з GitHub${w}`, retry: 'Спробувати ще раз',
+      staleNotice: (m, w) => `Не вдалося оновити дані. ${m} Показано збережену версію (${w}).`,
+      loadFail: 'Не вдалося завантажити проєкти', allOn: 'Усі репозиторії також доступні ', onGh: 'на GitHub',
+      at: (t) => `о ${t}`, themeDark: 'Увімкнути темну тему', themeLight: 'Увімкнути світлу тему',
+      tip: 'Порада дня', joke: 'IT-жарт',
+      langBtn: 'EN', langAria: 'English version', langTitle: 'English',
+    },
+  };
+  function detectLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'uk') return q;
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'en' || saved === 'uk') return saved;
+    } catch { /* ignore */ }
+    const langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    return langs.some((l) => /^(uk|ru)\b/i.test(l)) ? 'uk' : 'en';
+  }
+  let LANG = detectLang();
+  const T = (k) => I18N[LANG][k];
+
   const CATEGORIES = {
-    education: { label: 'Освіта', dot: 'c-edu' },
-    games: { label: 'Ігри', dot: 'c-games' },
-    tools: { label: 'Інструменти', dot: 'c-tools' },
-    other: { label: 'Інше', dot: 'c-other' },
+    education: { get label() { return T('cat.education'); }, dot: 'c-edu' },
+    games: { get label() { return T('cat.games'); }, dot: 'c-games' },
+    tools: { get label() { return T('cat.tools'); }, dot: 'c-tools' },
+    other: { get label() { return T('cat.other'); }, dot: 'c-other' },
   };
   // Синоніми, які можна писати в categories.json
   const CATEGORY_ALIASES = {
@@ -131,20 +205,24 @@
   }
 
   /* ---------------- Форматування ---------------- */
-  const pluralRules = new Intl.PluralRules('uk-UA');
-  function plural(n, forms) { // forms: { one, few, many }
-    const r = pluralRules.select(n);
-    return forms[r] || forms.many;
+  function starWord(n) {
+    const f = T('star');
+    if (Array.isArray(f)) return n === 1 ? f[0] : f[1];
+    return f[new Intl.PluralRules('uk-UA').select(n)] || f.many;
   }
-  const STAR_FORMS = { one: 'зірка', few: 'зірки', many: 'зірок', other: 'зірки' };
-  const dateFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'short', year: 'numeric' });
-  const timeFmt = new Intl.DateTimeFormat('uk-UA', { hour: '2-digit', minute: '2-digit' });
-  const dateTimeFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  let dateFmt, timeFmt, dateTimeFmt;
+  function setFormats() {
+    const loc = T('locale');
+    dateFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', year: 'numeric' });
+    timeFmt = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit' });
+    dateTimeFmt = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  }
+  setFormats();
   const fmtDate = (d) => dateFmt.format(d).replace(/\s*р\.$/, '');
   function fmtWhen(ts) {
     const d = new Date(ts);
     const today = new Date();
-    return d.toDateString() === today.toDateString() ? `о ${timeFmt.format(d)}` : dateTimeFmt.format(d);
+    return d.toDateString() === today.toDateString() ? T('at')(timeFmt.format(d)) : dateTimeFmt.format(d);
   }
 
   /* ---------------- URL-перевірки ---------------- */
@@ -206,6 +284,8 @@
       else if (o.category !== undefined) console.warn(`[portfolio] Невідома категорія "${o.category}" для ${name}`);
       if (typeof o.title === 'string' && o.title.trim()) clean.title = o.title.trim();
       if (typeof o.description === 'string' && o.description.trim()) clean.description = o.description.trim();
+      if (typeof o.title_en === 'string' && o.title_en.trim()) clean.title_en = o.title_en.trim();
+      if (typeof o.description_en === 'string' && o.description_en.trim()) clean.description_en = o.description_en.trim();
       if (o.demo === false) clean.demo = false;
       else if (typeof o.demo === 'string') {
         const u = parseHttpUrl(o.demo);
@@ -393,11 +473,12 @@
   function cleanDescription(raw) {
     if (!raw) return '';
     let s = String(raw);
-    // Двомовні описи з прапорцями "🇬🇧 … 🇺🇦 …" → українська частина
+    // Двомовні описи з прапорцями "🇬🇧 … 🇺🇦 …" → частина поточною мовою
     const parts = s.split(/(\p{Regional_Indicator}{2})/u);
     if (parts.length > 1) {
+      const flag = LANG === 'en' ? '\u{1F1EC}\u{1F1E7}' : '\u{1F1FA}\u{1F1E6}';
       for (let i = 1; i < parts.length; i += 2) {
-        if (parts[i] === '\u{1F1FA}\u{1F1E6}' && parts[i + 1] && parts[i + 1].trim()) { s = parts[i + 1]; break; }
+        if (parts[i] === flag && parts[i + 1] && parts[i + 1].trim()) { s = parts[i + 1]; break; }
       }
     }
     // Без декоративних емодзі в картках
@@ -459,12 +540,12 @@
         if (repo.archived && !s.includeArchived) continue;
       }
       const repoUrl = repoUrlFor(repo.owner, repo.name, repo.html_url);
-      const description = o.description || cleanDescription(repo.description);
+      const description = (LANG === 'en' && o.description_en) || o.description || cleanDescription(repo.description);
       const { category, source } = classify(repo, o);
       const updated = repo.pushed_at ? new Date(repo.pushed_at) : null;
       const project = {
         name: repo.name,
-        title: o.title || repo.name,
+        title: (LANG === 'en' && o.title_en) || o.title || repo.name,
         description,
         repoUrl,
         demo: resolveDemo(repo, o, data.pages || {}),
@@ -479,7 +560,7 @@
         image: o.image || null,
       };
       project.search = normalizeSearch([
-        project.name, project.title, project.description, repo.description,
+        project.name, project.title, project.description, repo.description, o.description_en, o.title_en,
         CATEGORIES[category].label, category, project.language, project.topics.join(' '),
         project.demo ? 'демо demo' : '',
       ].join(' '));
@@ -494,36 +575,36 @@
   function buildCard(p) {
     const primaryUrl = p.demo ? p.demo.url : p.repoUrl;
     const primaryLabel = p.demo
-      ? `${p.title} — відкрити демо (нова вкладка)`
-      : `${p.title} — відкрити репозиторій на GitHub (нова вкладка)`;
+      ? T('openDemoAria')(p.title)
+      : T('openRepoAria')(p.title);
     const cat = CATEGORIES[p.category];
 
     const tags = h('div', { class: 'tags' },
-      h('span', { class: 'tag', title: p.categorySource === 'manual' ? 'Категорію задано вручну' : 'Категорію визначено автоматично' },
+      h('span', { class: 'tag', title: p.categorySource === 'manual' ? T('catManual') : T('catAuto') },
         h('i', { class: cat.dot, 'aria-hidden': 'true' }), cat.label),
       p.language && h('span', { class: 'tag tag-lang' },
         h('i', { class: 'lang-dot', 'aria-hidden': 'true', style: LANG_COLORS[p.language] ? { background: LANG_COLORS[p.language] } : null }),
         p.language),
     );
 
-    const starsText = `${p.stars} ${plural(p.stars, STAR_FORMS)}`;
+    const starsText = `${p.stars} ${starWord(p.stars)}`;
     const meta = h('div', { class: 'card-meta' },
       h('a', {
         class: 'stars', ...externalLinkProps(p.repoUrl),
-        title: 'Поставити зірку можна на сторінці репозиторію на GitHub',
-        'aria-label': `${starsText} на GitHub. Відкрити репозиторій ${p.name}`,
+        title: T('starHint'),
+        'aria-label': T('starsAria')(starsText, p.name),
       }, icon('star'), String(p.stars)),
-      p.updated && h('time', { datetime: p.updated.toISOString(), title: `Оновлено ${fmtDate(p.updated)}` }, fmtDate(p.updated)),
+      p.updated && h('time', { datetime: p.updated.toISOString(), title: T('updatedAt')(fmtDate(p.updated)) }, fmtDate(p.updated)),
     );
 
     const hint = null;
 
     const actions = h('div', { class: 'card-actions' },
       hint,
-      p.demo && h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.demo.url), 'aria-label': `Відкрити демо ${p.title} (нова вкладка)` },
-        'Відкрити', icon('external')),
-      h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.repoUrl), 'aria-label': `Вихідний код ${p.title} на GitHub (нова вкладка)` },
-        icon('code'), 'Код'),
+      p.demo && h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.demo.url), 'aria-label': T('demoAria')(p.title) },
+        T('open'), icon('external')),
+      h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.repoUrl), 'aria-label': T('codeAria')(p.title) },
+        icon('code'), T('code')),
     );
 
     const body = h('div', { class: 'card-body' },
@@ -533,7 +614,7 @@
       ),
       p.description
         ? h('p', { class: 'card-desc', title: p.description }, p.description)
-        : h('p', { class: 'card-desc is-missing' }, 'Опис проєкту відсутній'),
+        : h('p', { class: 'card-desc is-missing' }, T('noDesc')),
       tags,
       meta,
     );
@@ -563,7 +644,7 @@
     return words.every((w) => p.search.includes(w));
   }
   function compare(a, b) {
-    const byName = a.title.localeCompare(b.title, 'uk', { sensitivity: 'base', numeric: true }) || a.name.localeCompare(b.name);
+    const byName = a.title.localeCompare(b.title, LANG, { sensitivity: 'base', numeric: true }) || a.name.localeCompare(b.name);
     const time = (p) => (p.updated ? p.updated.getTime() : 0);
     switch (state.sort) {
       case 'stars': return b.stars - a.stars || time(b) - time(a) || byName;
@@ -596,13 +677,13 @@
 
     if (list.length) { els.empty.hidden = true; return; }
     if (!state.projects.length) {
-      showEmpty('Публічних проєктів поки немає', 'Щойно на GitHub з’явиться публічний репозиторій, він буде тут.', null);
+      showEmpty(T('emptyNoneT'), T('emptyNoneP'), null);
     } else {
       const parts = [];
       if (state.query.trim()) parts.push(`«${state.query.trim()}»`);
-      if (state.category !== 'all') parts.push(`у категорії «${CATEGORIES[state.category].label}»`);
-      showEmpty('Нічого не знайдено', `Немає проєктів, що відповідають запиту ${parts.join(' ')}.`.replace(/\s+\./, '.'),
-        { label: 'Скинути фільтри', onClick: resetFilters });
+      if (state.category !== 'all') parts.push(T('inCat')(CATEGORIES[state.category].label));
+      showEmpty(T('emptyT'), T('emptyP')(parts.join(' ')).replace(/\s+\./, '.'),
+        { label: T('reset'), onClick: resetFilters });
     }
   }
   function showEmpty(title, text, action) {
@@ -626,36 +707,36 @@
   function errorMessage(err) {
     switch (err && err.kind) {
       case 'rate': {
-        const when = err.resetAt ? ` Ліміт оновиться о ${timeFmt.format(new Date(err.resetAt))}.` : ' Спробуйте трохи пізніше.';
-        return `Вичерпано ліміт запитів до GitHub API (60 на годину без авторизації).${when}`;
+        const when = err.resetAt ? T('rateAt')(timeFmt.format(new Date(err.resetAt))) : T('rateLater');
+        return T('errRate')(when);
       }
-      case 'network': return 'Немає з’єднання з GitHub. Перевірте інтернет і спробуйте ще раз.';
-      case 'timeout': return 'GitHub відповідає занадто довго. Спробуйте ще раз.';
-      case 'notfound': return `Користувача GitHub «${state.settings.username}» не знайдено.`;
-      case 'format': return 'GitHub повернув неочікувані дані.';
-      case 'http': return `GitHub повернув помилку (код ${err.status}).`;
-      default: return 'Не вдалося завантажити дані з GitHub.';
+      case 'network': return T('errNet');
+      case 'timeout': return T('errTimeout');
+      case 'notfound': return T('errNotFound')(state.settings.username);
+      case 'format': return T('errFormat');
+      case 'http': return T('errHttp')(err.status);
+      default: return T('errDefault');
     }
   }
   function setStatus() {
     const items = [];
     if (state.data && state.projects.length) {
       const stars = state.projects.reduce((sum, p) => sum + p.stars, 0);
-      items.push(h('span', { class: 'status-stars', title: 'Зірок на GitHub разом' },
-        icon('star'), String(stars), h('span', { class: 'sr-only' }, ` ${plural(stars, STAR_FORMS)} на GitHub разом`)));
+      items.push(h('span', { class: 'status-stars', title: T('starsTotal') },
+        icon('star'), String(stars), h('span', { class: 'sr-only' }, T('starsTotalSr')(stars, starWord(stars)))));
     }
     if (state.data || state.lastError) {
-      const when = state.data ? ` (дані ${fmtWhen(state.data.ts)})` : '';
+      const when = state.data ? T('dataAt')(fmtWhen(state.data.ts)) : '';
       const btn = h('button', {
         type: 'button', class: `refresh-btn${state.loading ? ' is-loading' : ''}`, disabled: state.loading || undefined,
-        title: `Оновити дані з GitHub${when}`, 'aria-label': `Оновити дані з GitHub${when}`,
+        title: T('refresh')(when), 'aria-label': T('refresh')(when),
       }, icon('refresh'));
       btn.addEventListener('click', () => refresh({ force: true }));
       items.push(btn);
     }
     els.status.replaceChildren(...items);
   }
-  function retryButton(label = 'Спробувати ще раз') {
+  function retryButton(label = T('retry')) {
     const b = h('button', { type: 'button', class: 'btn btn-sm btn-ghost' }, label);
     b.addEventListener('click', () => refresh({ force: true }));
     return b;
@@ -664,19 +745,19 @@
     const msg = errorMessage(err);
     if (state.data) {
       els.notice.replaceChildren(
-        h('span', null, `Не вдалося оновити дані. ${msg} Показано збережену версію (${fmtWhen(state.data.ts)}).`),
+        h('span', null, T('staleNotice')(msg, fmtWhen(state.data.ts))),
         retryButton());
       els.notice.hidden = false;
     } else {
       els.grid.replaceChildren();
       els.grid.setAttribute('aria-busy', 'false');
       els.empty.replaceChildren(
-        h('h3', null, 'Не вдалося завантажити проєкти'),
+        h('h3', null, T('loadFail')),
         h('p', null, msg),
         retryButton(),
         h('p', { style: { 'margin-top': '14px', 'margin-bottom': '0' } },
-          'Усі репозиторії також доступні ',
-          h('a', externalLinkProps(`https://github.com/${encodeURIComponent(state.settings.username)}?tab=repositories`), 'на GitHub'), '.'));
+          T('allOn'),
+          h('a', externalLinkProps(`https://github.com/${encodeURIComponent(state.settings.username)}?tab=repositories`), T('onGh')), '.'));
       els.empty.hidden = false;
     }
   }
@@ -742,7 +823,7 @@
     const themeBtn = $('#themeToggle');
     const syncThemeBtn = () => {
       const light = document.documentElement.getAttribute('data-theme') === 'light';
-      themeBtn.setAttribute('aria-label', light ? 'Увімкнути темну тему' : 'Увімкнути світлу тему');
+      themeBtn.setAttribute('aria-label', light ? T('themeDark') : T('themeLight'));
       const meta = $('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', light ? '#f4f5fa' : '#1b1d23');
     };
@@ -753,6 +834,13 @@
       syncThemeBtn();
     });
     syncThemeBtn();
+
+    // Мова
+    $('#langToggle').addEventListener('click', () => {
+      setLang(LANG === 'en' ? 'uk' : 'en');
+      try { localStorage.setItem(LANG_KEY, LANG); } catch { /* ignore */ }
+      syncThemeBtn();
+    });
 
     // Вікно [i]
     const dlg = $('#infoDialog');
@@ -804,6 +892,12 @@
   const TIP_MAX_LENGTH = 160;
   let tipList = [];   // [{ kind: 'tip' | 'joke', text }]
   let tipIndex = -1;
+  let tipsRaw = null;
+  /** Англійською — з tips_en / jokes_en; якщо їх немає, беремо українські. */
+  function buildTipList() {
+    const sfx = LANG === 'en' && tipsRaw && Array.isArray(tipsRaw.tips_en) ? '_en' : '';
+    return [...cleanTipList(tipsRaw, 'tips' + sfx, 'tip'), ...cleanTipList(tipsRaw, 'jokes' + sfx, 'joke')];
+  }
 
   function cleanTipList(raw, key, kind) {
     const list = raw && Array.isArray(raw[key]) ? raw[key] : [];
@@ -829,7 +923,7 @@
     const { kind, text: msg } = tipList[i];
     tipIndex = i;
     card.classList.toggle('is-joke', kind === 'joke');
-    $('#tipKind').textContent = kind === 'joke' ? 'IT-жарт' : 'Порада дня';
+    $('#tipKind').textContent = kind === 'joke' ? T('joke') : T('tip');
     text.textContent = msg; // лише як текст
     if (animate) { text.classList.remove('is-swapping'); void text.offsetWidth; text.classList.add('is-swapping'); }
     // Запам'ятовуємо сам текст, а не номер: після редагування файлу номери зсуваються
@@ -843,7 +937,8 @@
       const res = await fetchWithTimeout(TIPS_URL, { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const raw = await res.json();
-      tipList = [...cleanTipList(raw, 'tips', 'tip'), ...cleanTipList(raw, 'jokes', 'joke')];
+      tipsRaw = raw;
+      tipList = buildTipList();
     } catch (err) {
       console.warn('[portfolio] Не вдалося прочитати tips.json — лишаю пораду за замовчуванням.', err);
     }
@@ -887,6 +982,37 @@
     window.addEventListener('blur', () => { tx = ty = null; go(); });
   }
 
+  /* ---------------- Перемикання мови ----------------
+     Англійський текст лежить у самому HTML, український — в атрибутах data-uk
+     (вміст) і data-uk-aria-label / -title / -placeholder / -content (атрибути). */
+  function applyStaticLang() {
+    document.documentElement.lang = LANG;
+    for (const el of document.querySelectorAll('[data-uk]')) {
+      if (!('en' in el.dataset)) el.dataset.en = el.innerHTML;
+      el.innerHTML = LANG === 'uk' ? el.dataset.uk : el.dataset.en;
+    }
+    for (const attr of ['aria-label', 'title', 'placeholder', 'content']) {
+      for (const el of document.querySelectorAll(`[data-uk-${attr}]`)) {
+        const enKey = `data-en-${attr}`;
+        if (!el.hasAttribute(enKey)) el.setAttribute(enKey, el.getAttribute(attr) || '');
+        el.setAttribute(attr, LANG === 'uk' ? el.getAttribute(`data-uk-${attr}`) : el.getAttribute(enKey));
+      }
+    }
+    const btn = $('#langToggle');
+    if (btn) { btn.textContent = T('langBtn'); btn.setAttribute('aria-label', T('langAria')); btn.title = T('langTitle'); }
+  }
+  function setLang(lang) {
+    LANG = lang;
+    setFormats();
+    applyStaticLang();
+    if (state.data) applyData(state.data);
+    setStatus();
+    if (tipsRaw) {
+      tipList = buildTipList();
+      showTip(tipIndex >= 0 && tipIndex < tipList.length ? tipIndex : 0, false);
+    }
+  }
+
   /* ---------------- Старт ---------------- */
   async function init() {
     els.grid = $('#grid');
@@ -897,6 +1023,7 @@
     els.search = $('#search');
     els.sort = $('#sort');
     $('#year').textContent = String(new Date().getFullYear());
+    applyStaticLang();
 
     drawContrib();
     initHeroPointer();

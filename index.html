@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="uk" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ІТ-Майстерня — портфоліо проєктів whyuxavier</title>
-  <meta name="description" content="Портфоліо whyuxavier: освітні проєкти, інтерактивні ігри та корисні інструменти. Каталог автоматично збирається з публічних репозиторіїв GitHub.">
+  <title data-uk="ІТ-Майстерня — портфоліо проєктів whyuxavier">ІТ-Майстерня — whyuxavier’s portfolio of educational projects, games and tools</title>
+  <meta name="description" content="Portfolio of whyuxavier, a computer science teacher from Ukraine: educational projects, interactive games and useful tools. The catalogue is built automatically from public GitHub repositories.">
   <meta name="author" content="whyuxavier">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f5fa">
 
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="uk_UA">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="uk_UA">
   <meta property="og:site_name" content="ІТ-Майстерня">
-  <meta property="og:title" content="ІТ-Майстерня — портфоліо проєктів whyuxavier">
-  <meta property="og:description" content="Освітні проєкти, інтерактивні ігри та корисні інструменти. Каталог автоматично оновлюється з GitHub.">
+  <meta property="og:title" content="ІТ-Майстерня — whyuxavier’s portfolio of educational projects, games and tools">
+  <meta property="og:description" content="Educational projects, interactive games and useful tools. The catalogue updates automatically from GitHub.">
   <meta name="twitter:card" content="summary">
   <!-- Canonical / og:url не вказано навмисно: додайте їх, коли буде відома остаточна адреса сайту (див. README). -->
 
@@ -36,26 +37,27 @@
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
-  <a class="skip-link" href="#projects">Перейти до проєктів</a>
+  <a class="skip-link" href="#projects" data-uk="Перейти до проєктів">Skip to projects</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./" aria-label="whyuxavier — на головну">
+      <a class="brand" href="./" aria-label="whyuxavier — home" data-uk-aria-label="whyuxavier — на головну">
         <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdbff0"/><stop offset="1" stop-color="#8fd1bd"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="18" fill="url(#lgB)"/><rect x="10" y="8" width="44" height="14" rx="7" fill="#fff" opacity=".3"/><path d="M24 15v32l8-7.5 6 13 6-2.6-6-12.9h11z" fill="#2f2a4a" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
         <span>whyuxavier</span>
       </a>
 
-      <nav class="header-nav" aria-label="Основна навігація">
+      <nav class="header-nav" aria-label="Main navigation" data-uk-aria-label="Основна навігація">
         <a class="nav-link" href="https://github.com/whyuxavier" target="_blank" rel="noopener noreferrer">
           <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
           <span class="hide-sm">GitHub</span>
-          <span class="sr-only">Профіль whyuxavier на GitHub</span>
+          <span class="sr-only" data-uk="Профіль whyuxavier на GitHub">whyuxavier on GitHub</span>
         </a>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Увімкнути світлу тему" title="Змінити тему">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Українська версія" title="Українська">UA</button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Change theme" data-uk-title="Змінити тему">
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
         </button>
-        <button class="icon-btn info-btn" id="infoOpen" type="button" aria-label="Про проєкт" aria-haspopup="dialog" title="Про проєкт">i</button>
+        <button class="icon-btn info-btn" id="infoOpen" type="button" aria-label="About" data-uk-aria-label="Про проєкт" aria-haspopup="dialog" title="About" data-uk-title="Про проєкт">i</button>
       </nav>
     </div>
   </header>
@@ -65,10 +67,10 @@
     <section class="hero" aria-labelledby="heroTitle">
       <div class="container hero-inner">
         <div class="hero-text">
-          <h1 id="heroTitle">Створюю освітні проєкти, інтерактивні ігри та корисні інструменти.</h1>
+          <h1 id="heroTitle" data-uk="Створюю освітні проєкти, інтерактивні ігри та корисні інструменти.">I build educational projects, interactive games and useful tools.</h1>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects">
-              Дивитися проєкти
+              <span data-uk="Дивитися проєкти">See projects</span>
               <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
             </a>
           </div>
@@ -79,17 +81,17 @@
           <figure class="tip-card is-loading" id="tipCard">
             <div class="tip-head">
               <svg class="tip-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5h4M6.6 14.5h2.8M5.6 10.5c-1.2-.9-2.1-2.3-2.1-3.9a4.5 4.5 0 0 1 9 0c0 1.6-.9 3-2.1 3.9"/></svg>
-              <span id="tipKind">Порада дня</span>
-              <button type="button" class="tip-next" id="tipNext" aria-label="Показати іншу пораду або жарт" title="Ще одну">
+              <span id="tipKind">Tip of the day</span>
+              <button type="button" class="tip-next" id="tipNext" aria-label="Show another tip or joke" data-uk-aria-label="Показати іншу пораду або жарт" title="Another one" data-uk-title="Ще одну">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>
               </button>
             </div>
-            <p class="tip-text" id="tipText" aria-live="polite">Ctrl+Shift+P у VS Code відкриває палітру команд — там є майже все.</p>
+            <p class="tip-text" id="tipText" aria-live="polite">Ctrl+Shift+P in VS Code opens the Command Palette — almost everything is there.</p>
           </figure>
 
           <svg class="hero-svg" viewBox="0 0 480 320" role="img" aria-labelledby="heroArtTitle heroArtDesc">
-            <title id="heroArtTitle">Ілюстрація: каталог репозиторіїв GitHub</title>
-            <desc id="heroArtDesc">Вікно браузера із запитом до GitHub API, картками проєктів різних категорій і графіком активності.</desc>
+            <title id="heroArtTitle">Illustration: a catalogue of GitHub repositories</title>
+            <desc id="heroArtDesc">A browser window with a GitHub API request, project cards of different categories and an activity chart.</desc>
             <!-- вікно -->
             <rect class="w-frame" x="8" y="8" width="464" height="304" rx="16"/>
             <path class="w-bar" d="M8 24a16 16 0 0 1 16-16h432a16 16 0 0 1 16 16v20H8z"/>
@@ -102,7 +104,7 @@
               <rect class="code-bg" x="24" y="60" width="176" height="150" rx="10"/>
               <text x="38" y="84"><tspan class="k">const</tspan> repos =</text>
               <text x="38" y="102"><tspan class="k">await</tspan> <tspan class="f">fetch</tspan>(url)</text>
-              <text x="38" y="126"><tspan class="m">// авто-категорії</tspan></text>
+              <text x="38" y="126"><tspan class="m">// auto categories</tspan></text>
               <text x="38" y="144">repos.<tspan class="f">map</tspan>(r =&gt;</text>
               <text x="50" y="162"><tspan class="f">classify</tspan>(r))</text>
               <text x="38" y="186"><tspan class="f">render</tspan>(cards)<tspan class="caret">▍</tspan></text>
@@ -115,7 +117,7 @@
               <rect class="ln-strong" x="248" y="72" width="96" height="8" rx="4"/>
               <rect class="ln" x="248" y="86" width="140" height="6" rx="3"/>
               <rect class="pill-demo" x="404" y="73" width="40" height="18" rx="9"/>
-              <text class="pill-t" x="424" y="86" text-anchor="middle">Демо</text>
+              <text class="pill-t" x="424" y="86" text-anchor="middle">Demo</text>
             </g>
             <g class="card a-card2">
               <rect class="card-bg" x="216" y="114" width="240" height="44" rx="10"/>
@@ -138,37 +140,37 @@
           </svg>
         </div>
       </div>
-      <a class="scroll-cue" href="#projects" aria-label="Прокрутити до проєктів">
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects" data-uk-aria-label="Прокрутити до проєктів">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6 8 10.5 12.5 6"/></svg>
       </a>
     </section>
 
     <!-- ===== ПРОЄКТИ ===== -->
     <section class="container projects" id="projects" aria-labelledby="projectsTitle" tabindex="-1">
-      <h2 id="projectsTitle" class="sr-only">Проєкти</h2>
+      <h2 id="projectsTitle" class="sr-only" data-uk="Проєкти">Projects</h2>
 
       <div class="toolbar">
-        <div class="filters" role="group" aria-label="Категорії" id="filters">
-          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true">Усі <span class="count">0</span></button>
-          <button type="button" class="chip" data-cat="education" aria-pressed="false"><i class="c-edu" aria-hidden="true"></i>Освіта <span class="count">0</span></button>
-          <button type="button" class="chip" data-cat="games" aria-pressed="false"><i class="c-games" aria-hidden="true"></i>Ігри <span class="count">0</span></button>
-          <button type="button" class="chip" data-cat="tools" aria-pressed="false"><i class="c-tools" aria-hidden="true"></i>Інструменти <span class="count">0</span></button>
-          <button type="button" class="chip" data-cat="other" aria-pressed="false"><i class="c-other" aria-hidden="true"></i>Інше <span class="count">0</span></button>
+        <div class="filters" role="group" aria-label="Categories" data-uk-aria-label="Категорії" id="filters">
+          <button type="button" class="chip is-active" data-cat="all" aria-pressed="true"><span data-uk="Усі">All</span> <span class="count">0</span></button>
+          <button type="button" class="chip" data-cat="education" aria-pressed="false"><i class="c-edu" aria-hidden="true"></i><span data-uk="Освіта">Education</span> <span class="count">0</span></button>
+          <button type="button" class="chip" data-cat="games" aria-pressed="false"><i class="c-games" aria-hidden="true"></i><span data-uk="Ігри">Games</span> <span class="count">0</span></button>
+          <button type="button" class="chip" data-cat="tools" aria-pressed="false"><i class="c-tools" aria-hidden="true"></i><span data-uk="Інструменти">Tools</span> <span class="count">0</span></button>
+          <button type="button" class="chip" data-cat="other" aria-pressed="false"><i class="c-other" aria-hidden="true"></i><span data-uk="Інше">Other</span> <span class="count">0</span></button>
         </div>
 
         <div class="controls">
           <label class="search">
-            <span class="sr-only">Пошук проєктів</span>
+            <span class="sr-only" data-uk="Пошук проєктів">Search projects</span>
             <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <input type="search" id="search" placeholder="Пошук" autocomplete="off" spellcheck="false">
+            <input type="search" id="search" placeholder="Search" data-uk-placeholder="Пошук" autocomplete="off" spellcheck="false">
           </label>
           <label class="sort">
-            <span class="sr-only">Сортування</span>
+            <span class="sr-only" data-uk="Сортування">Sort</span>
             <select id="sort">
-              <option value="recommended">Рекомендовані</option>
-              <option value="stars">За кількістю зірок</option>
-              <option value="updated">За датою оновлення</option>
-              <option value="name">За назвою</option>
+              <option value="recommended" data-uk="Рекомендовані">Recommended</option>
+              <option value="stars" data-uk="За кількістю зірок">Most stars</option>
+              <option value="updated" data-uk="За датою оновлення">Recently updated</option>
+              <option value="name" data-uk="За назвою">By name</option>
             </select>
           </label>
           <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -191,25 +193,35 @@
   <!-- ===== Вікно [i] ===== -->
   <dialog id="infoDialog" class="dialog" aria-labelledby="infoTitle">
     <div class="dialog-head">
-      <h2 id="infoTitle">Про портфоліо</h2>
-      <button type="button" class="icon-btn" id="infoClose" aria-label="Закрити">
+      <h2 id="infoTitle" data-uk="Про портфоліо">About the portfolio</h2>
+      <button type="button" class="icon-btn" id="infoClose" aria-label="Close" data-uk-aria-label="Закрити">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
     </div>
-    <div class="dialog-body">
-      <p>Автоматичний каталог проєктів <b>whyuxavier</b>: освітніх квестів і тестів, ігор та вебінструментів. Сторінка сама отримує публічні репозиторії з GitHub, тому нові проєкти з’являються без редагування коду.</p>
-      <h3>Як це працює</h3>
+    <div class="dialog-body"><div class="dialog-text" data-uk="&lt;p&gt;Автоматичний каталог проєктів &lt;b&gt;whyuxavier&lt;/b&gt;: освітніх квестів і тестів, ігор та вебінструментів. Сторінка сама отримує публічні репозиторії з GitHub, тому нові проєкти з’являються без редагування коду.&lt;/p&gt;
+      &lt;h3&gt;Як це працює&lt;/h3&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Натисніть на картку — відкриється живе демо, якщо воно є, або репозиторій із кодом.&lt;/li&gt;
+        &lt;li&gt;Кнопка «Код» на кожній картці завжди веде на GitHub.&lt;/li&gt;
+        &lt;li&gt;Категорію визначено автоматично за назвою, описом і темами (topics) репозиторію; автор може задати її вручну.&lt;/li&gt;
+        &lt;li&gt;Кнопка «Відкрити» з’являється лише тоді, коли в проєкту є живий сайт.&lt;/li&gt;
+        &lt;li&gt;Зірки — справжні дані GitHub. Щоб поставити зірку, відкрийте репозиторій на GitHub.&lt;/li&gt;
+        &lt;li&gt;Дані кешуються на 30 хвилин; кнопка ↻ завантажує свіжі.&lt;/li&gt;
+      &lt;/ul&gt;">
+      <p>An automatic catalogue of projects by <b>whyuxavier</b>, a computer science teacher from Ukraine: educational quests and tests, games and web tools. The page fetches public repositories from GitHub by itself, so new projects appear without editing the code.</p>
+      <h3>How it works</h3>
       <ul>
-        <li>Натисніть на картку — відкриється живе демо, якщо воно є, або репозиторій із кодом.</li>
-        <li>Кнопка «Код» на кожній картці завжди веде на GitHub.</li>
-        <li>Категорію визначено автоматично за назвою, описом і темами (topics) репозиторію; автор може задати її вручну.</li>
-        <li>Кнопка «Відкрити» з’являється лише тоді, коли в проєкту є живий сайт.</li>
-        <li>Зірки — справжні дані GitHub. Щоб поставити зірку, відкрийте репозиторій на GitHub.</li>
-        <li>Дані кешуються на 30 хвилин; кнопка ↻ завантажує свіжі.</li>
+        <li>Click a card to open the live demo, if there is one, or the repository with the code.</li>
+        <li>The “Code” button on every card always leads to GitHub.</li>
+        <li>The category is detected automatically from the repository name, description and topics; the author can also set it manually.</li>
+        <li>The “Open” button appears only when the project has a live site.</li>
+        <li>Stars are real GitHub data. To star a project, open its repository on GitHub.</li>
+        <li>Data is cached for 30 minutes; the ↻ button loads fresh data.</li>
       </ul>
+      </div>
       <a class="btn btn-primary gh-star" id="repoLink" href="https://github.com/whyuxavier/whyuxavier.github.io" target="_blank" rel="noopener noreferrer">
         <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .8l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.1l-4.4 2.3.9-4.9L.9 6l4.9-.7z"/></svg>
-        Код портфоліо на GitHub
+        <span data-uk="Код портфоліо на GitHub">Portfolio code on GitHub</span>
       </a>
 
     </div>

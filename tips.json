@@ -1,6 +1,6 @@
 {
   "tips": [
-"Ну загалом, роль кібербезпеки трохи перебільшена.",
+    "Ну загалом, роль кібербезпеки трохи перебільшена.",
     "Ctrl+Shift+P у VS Code відкриває палітру команд — там є майже все.",
     "Пиши коміт-повідомлення так, ніби пояснюєш зміну собі через пів року.",
     "Перш ніж питати, чому код не працює, дочитай повідомлення про помилку до кінця.",
@@ -33,5 +33,40 @@
     "Ctrl+Z — найкраща кнопка, якої так бракує в реальному житті.",
     "Оптиміст бачить склянку наполовину повною, програміст — удвічі більшою, ніж треба.",
     "Мій код не має багів. Він просто має несподівані можливості."
+  ],
+  "tips_en": [
+    "Well, the role of cybersecurity is a bit overrated.",
+    "Ctrl+Shift+P in VS Code opens the Command Palette — almost everything is there.",
+    "Write commit messages as if explaining the change to yourself six months from now.",
+    "Before asking why your code doesn't work, read the error message to the end.",
+    "console.table() shows an array of objects as a neat table.",
+    "Alt + click in VS Code adds multiple cursors at once.",
+    "Add topics to your repository — it makes it easier to find on GitHub.",
+    "F12 opens developer tools. The Console tab is your best friend.",
+    "Short functions are easier to read, test and reuse.",
+    "Ctrl+/ comments or uncomments a line in almost any editor.",
+    "Variable names are the documentation people read most often.",
+    "Can't find the bug? Explain your code out loud to a rubber duck.",
+    "git status before every commit saves you from stray files in the repo.",
+    "Inspect your favourite sites with DevTools — it's the best textbook there is.",
+    "A five-minute break often finds a bug faster than an hour of debugging.",
+    "Alt + ↑ / ↓ in VS Code moves a line up or down without copying."
+  ],
+  "jokes_en": [
+    "It's not a bug, it's an undocumented feature.",
+    "There are 10 types of people: those who understand binary and those who don't.",
+    "How many programmers does it take to change a light bulb? None — it's a hardware problem.",
+    "If it works, don't touch it. If it doesn't, don't touch it either: it might start working.",
+    "The most honest code comment: “No idea how this works, but don't delete it.”",
+    "A programmer is a device that turns tea into code.",
+    "“Works on my machine” — the most popular phrase in IT.",
+    "Debugging is a detective story where you are both the detective and the culprit.",
+    "Why do programmers mix up Halloween and Christmas? Because Oct 31 = Dec 25.",
+    "99 little bugs in the code. Fixed one — now there are 127.",
+    "Moved a div by one pixel — the whole page moved.",
+    "Student: “I'm done!” Interpreter: “SyntaxError”.",
+    "Ctrl+Z — the best button that real life is missing.",
+    "An optimist sees the glass half full, a programmer sees it twice as big as needed.",
+    "My code has no bugs. It just has unexpected features."
   ]
 }

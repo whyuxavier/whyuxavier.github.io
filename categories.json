@@ -4,18 +4,22 @@
     "portfolioRepo": "whyuxavier.github.io",
     "includeForks": false,
     "includeArchived": false,
-    "excludeRepos": ["whyuxavier.github.io", "portfolio"],
+    "excludeRepos": [
+      "whyuxavier.github.io",
+      "portfolio"
+    ],
     "cacheMinutes": 30
   },
-
   "projects": {
     "it-maysternia": {
       "category": "education",
-      "featured": true
+      "featured": true,
+      "description_en": "IT-Maysternia — a catalogue of educational games, quests and trainers for kids"
     },
     "pc-transfer": {
-    "category": "other",
-    "featured": true
+      "category": "other",
+      "featured": true,
+      "description_en": "Data Transfer — copy folders between computers over a local network"
     },
     "takt-type": {
       "category": "other",
@@ -23,10 +27,40 @@
     },
     "tochka-svyatkuvannya": {
       "category": "other",
-      "featured": false
+      "featured": false,
+      "description_en": "Holiday quiz “Celebration Point”"
+    },
+    "learn-python-7": {
+      "description_en": "Course “Python from Scratch. Grade 7” — 21 lessons from print() to loops, functions and turtle, with auto-checking and a final test"
+    },
+    "learn-python-8": {
+      "description_en": "Course “Python. Grade 8” — 17 lessons: conditions, loops, tkinter window apps and your own ping-pong"
+    },
+    "learn-python-9": {
+      "description_en": "Course “Python. Grade 9” — 17 lessons: lists, strings, dictionaries, files, error handling, tkinter and your own game"
+    },
+    "learn-web": {
+      "description_en": "Interactive web programming course: HTML, CSS and JavaScript"
+    },
+    "bor_alert": {
+      "description_en": "Telegram bot that reports air threats for the city of Boryspil"
+    },
+    "pixelka": {
+      "description_en": "Pixelka — pixel art editor"
+    },
+    "qr-creator": {
+      "description_en": "QR code generator"
+    },
+    "keyboard-academy": {
+      "description_en": "Keyboard Academy — typing trainer with Ukrainian and English layouts"
+    },
+    "ai-invaders": {
+      "description_en": "Game “AI Invaders” — 8-bit Space Invaders: Claude vs ChatGPT"
+    },
+    "pic-vote": {
+      "description_en": "Picture voting with star ratings"
     }
   },
-
   "keywords": {
     "education": [],
     "games": [],
