@@ -61,6 +61,43 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   a1.textContent = L('Портфоліо', 'Portfolio'); a1.href = '/?lang=' + (uk ? 'uk' : 'en');
   a2.textContent = L('ІТ-Майстерня', 'IT-Maysternia');
 
+  /* у ІТ-Майстерні: якщо адреса схожа на застосунок (пропущено apps/ або помилка в назві) — кнопка веде одразу до нього */
+  const parts = location.pathname.split('/').filter(Boolean).map(x => decodeURIComponent(x).toLowerCase());
+  if (parts[0] === 'it-maysternia'){
+    a1.className = ''; a2.className = 'primary'; a2.parentNode.insertBefore(a2, a1);   // головна кнопка тут — ІТ-Майстерня
+    const seg = parts[1] === 'apps' ? parts[2] : parts[1];
+    if (seg) suggestApp(seg);
+  }
+  function lev(a, b){
+    const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  async function suggestApp(seg){
+    let name = null;
+    try {
+      const r = await fetch('https://api.github.com/repos/whyuxavier/it-maysternia/contents/apps');
+      if (r.ok){
+        let best = Infinity;
+        for (const it of await r.json()){
+          if (it.type !== 'dir') continue;
+          const n = it.name.toLowerCase(), sc = n === seg ? 0 : lev(seg, n);
+          if (sc < best){ best = sc; name = it.name; }
+        }
+        if (best > Math.max(2, Math.floor(seg.length / 3))) name = null;
+      }
+    } catch {}
+    if (!name){   // GitHub не відповів — перевіряємо точну назву на самому сайті
+      try { const r = await fetch('/it-maysternia/apps/' + encodeURIComponent(seg) + '/', { method: 'HEAD' }); if (r.ok) name = seg; } catch {}
+    }
+    if (!name) return;
+    const url = '/it-maysternia/apps/' + name + '/';
+    if (location.pathname.replace(/\/?$/, '/') === url) return;
+    a2.textContent = L('Відкрити застосунок', 'Open the app'); a2.href = url;
+  }
+
   /* тема — за налаштуванням браузера (CSS prefers-color-scheme) */
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
