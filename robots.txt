@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whyuxavier.github.io/sitemap.xml
