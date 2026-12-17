@@ -2,6 +2,45 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
+<script>
+/* Старі окремі репозиторії → нові адреси. Видалили чи перейменували репозиторій — додайте сюди рядок. */
+(function(){
+  var MOVED={
+    'pc-trainer':'/it-maysternia/apps/fificlick/',
+    'my-first-pc':'/it-maysternia/apps/fifipc/',
+    'sand-os':'/it-maysternia/apps/virtual-pc/',
+    'keyboard-academy':'/it-maysternia/apps/keyboard-race/',
+    'python-quest-8':'/it-maysternia/apps/python-test-8/',
+    'python-quest-9':'/it-maysternia/apps/python-test-9/',
+    'iot-quest':'/it-maysternia/apps/iot-test/',
+    'text-document-quest':'/it-maysternia/apps/text-document-test/',
+    'data-analysis-quest':'/it-maysternia/apps/data-analysis-test/',
+    'site-ghost':'/it-maysternia/apps/ghost-in-html/',
+    'mouse-racer':'/it-maysternia/apps/mouse-racer/',
+    'it-alias':'/it-maysternia/apps/it-alias/',
+    'server-room':'/it-maysternia/apps/server-room/',
+    'ghost-in-html':'/it-maysternia/apps/ghost-in-html/',
+    'bug-storm':'/it-maysternia/apps/bug-storm/',
+    'excel-tournament':'/it-maysternia/apps/excel-tournament/',
+    'cyber-tournament':'/it-maysternia/apps/cyber-tournament/',
+    'photo-puzzle':'/it-maysternia/apps/photo-puzzle/',
+    'block-puzzle':'/it-maysternia/apps/block-puzzle/',
+    'key-puzzle':'/it-maysternia/apps/key-puzzle/',
+    'draw-circle':'/it-maysternia/apps/draw-circle/',
+    'class-randomizer':'/it-maysternia/apps/class-randomizer/',
+    'flowchart':'/it-maysternia/apps/flowchart/',
+    'minesweeper':'/it-maysternia/apps/minesweeper/',
+    'tangram':'/it-maysternia/apps/tangram/',
+    'wordshaker':'/it-maysternia/apps/wordshaker/',
+    'it-compass':'/it-maysternia/apps/it-compass/',
+    'varianty':'/pastka/',
+    'tochka-svyatkuvannya':'/pastka/',
+    'portfolio':'/'
+  };
+  var k=(location.pathname.split('/')[1]||'').toLowerCase();
+  if(Object.prototype.hasOwnProperty.call(MOVED,k))location.replace(MOVED[k]+location.search+location.hash);
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
