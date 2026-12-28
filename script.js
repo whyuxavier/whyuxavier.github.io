@@ -16,6 +16,8 @@
     excludeRepos: ['whyuxavier.github.io', 'portfolio'],
     cacheMinutes: 30,
   };
+  const COLORS = ['lilac', 'mint', 'peach', 'sky', 'butter', 'pink']; // кольори великих карток
+  const CAT_COLORS = { education: 'lilac', games: 'butter', tools: 'mint', other: 'sky' };
   const CONFIG_URL = 'categories.json';
   const API = 'https://api.github.com';
   const REQUEST_TIMEOUT_MS = 15000;
@@ -142,12 +144,6 @@
   };
   const SOURCE_WEIGHT = { topics: 3, name: 2, description: 1 };
   const MIN_CONFIDENT_SCORE = 2;
-
-  const LANG_COLORS = {
-    JavaScript: '#f1e05a', TypeScript: '#3178c6', HTML: '#e34c26', CSS: '#663399', Python: '#3572a5',
-    Lua: '#4f6bd8', Luau: '#00a2ff', 'C#': '#178600', 'C++': '#f34b7d', C: '#8a8a8a', Java: '#b07219',
-    Go: '#00add8', Rust: '#dea584', PHP: '#4f5d95', Shell: '#89e051', Vue: '#41b883', Kotlin: '#a97bff',
-  };
 
   // Довірені статичні іконки (не дані з GitHub).
   const ICONS = {
@@ -295,6 +291,8 @@
       if (o.show === true) clean.show = true;
       const img = safeImageUrl(o.image);
       if (img) clean.image = img;
+      if (o.hero === true) clean.hero = true;
+      if (COLORS.includes(o.color)) clean.color = o.color;
       if (o.featured === true) { clean.featured = true; featuredOrder.push(key); }
       overrides[key] = clean;
     }
@@ -558,6 +556,8 @@
         featured: o.featured === true,
         featuredRank: o.featured ? state.featuredOrder.indexOf(key) : Infinity,
         image: o.image || null,
+        hero: o.hero === true,
+        color: o.color || CAT_COLORS[category],
       };
       project.search = normalizeSearch([
         project.name, project.title, project.description, repo.description, o.description_en, o.title_en,
@@ -572,71 +572,44 @@
   }
 
   /* ---------------- Картки ---------------- */
-  function buildCard(p) {
-    const primaryUrl = p.demo ? p.demo.url : p.repoUrl;
-    const primaryLabel = p.demo
-      ? T('openDemoAria')(p.title)
-      : T('openRepoAria')(p.title);
-    const cat = CATEGORIES[p.category];
-
-    const tags = h('div', { class: 'tags' },
-      h('span', { class: 'tag', title: p.categorySource === 'manual' ? T('catManual') : T('catAuto') },
-        h('i', { class: cat.dot, 'aria-hidden': 'true' }), cat.label),
-      p.language && h('span', { class: 'tag tag-lang' },
-        h('i', { class: 'lang-dot', 'aria-hidden': 'true', style: LANG_COLORS[p.language] ? { background: LANG_COLORS[p.language] } : null }),
-        p.language),
-    );
-
+  /** Стрілка не відривається від останнього слова назви. */
+  function titleWithArrow(title) {
+    const i = title.lastIndexOf(' ') + 1;
+    return [title.slice(0, i), h('span', { class: 'nowrap' }, title.slice(i), icon('external'))];
+  }
+  /** big — велика кольорова картка; інакше компактна для сітки. */
+  function buildCard(p, big) {
+    const label = p.demo ? T('openDemoAria')(p.title) : T('openRepoAria')(p.title);
     const starsText = `${p.stars} ${starWord(p.stars)}`;
-    const meta = h('div', { class: 'card-meta' },
-      h('a', {
-        class: 'stars', ...externalLinkProps(p.repoUrl),
-        title: T('starHint'),
-        'aria-label': T('starsAria')(starsText, p.name),
-      }, icon('star'), String(p.stars)),
-      p.updated && h('time', { datetime: p.updated.toISOString(), title: T('updatedAt')(fmtDate(p.updated)) }, fmtDate(p.updated)),
-    );
+    const code = h('a', {
+      class: 'card-code', ...externalLinkProps(p.repoUrl), 'aria-label': `${T('codeAria')(p.title)}, ${starsText}`, title: T('starHint'),
+    }, p.stars > 0 && h('span', { class: 'stars' }, icon('star'), String(p.stars)), icon('code'), T('code'));
 
-    const hint = null;
-
-    const actions = h('div', { class: 'card-actions' },
-      hint,
-      p.demo && h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.demo.url), 'aria-label': T('demoAria')(p.title) },
-        T('open'), icon('external')),
-      h('a', { class: 'btn btn-sm btn-ghost', ...externalLinkProps(p.repoUrl), 'aria-label': T('codeAria')(p.title) },
-        icon('code'), T('code')),
-    );
-
-    const body = h('div', { class: 'card-body' },
-      h('div', { class: 'card-top' },
-        h('h3', { class: 'card-title' },
-          h('a', { ...externalLinkProps(primaryUrl), 'aria-label': primaryLabel }, p.title)),
-      ),
-      p.description
-        ? h('p', { class: 'card-desc', title: p.description }, p.description)
-        : h('p', { class: 'card-desc is-missing' }, T('noDesc')),
-      tags,
-      meta,
-    );
-
-    const card = h('article', { class: `card${p.featured ? ' is-featured' : ''}` });
+    const media = h('div', { class: 'card-media' });
+    const noShot = () => { media.classList.add('no-shot'); media.replaceChildren(icon('code')); };
     if (p.image) {
-      const img = h('img', { src: p.image, alt: '', loading: 'lazy', decoding: 'async', width: '640', height: '360' });
-      const media = h('div', { class: 'card-media' }, img);
-      img.addEventListener('error', () => media.remove(), { once: true });
-      card.append(media);
-    }
-    card.append(body, actions);
-    return card;
+      const img = h('img', { src: p.image, alt: '', loading: 'lazy', decoding: 'async', width: '1280', height: '800' });
+      img.addEventListener('error', noShot, { once: true });
+      media.append(img);
+    } else noShot();
+
+    const text = h('div', { class: 'card-text' },
+      h('h3', { class: 'card-title' },
+        h('a', { ...externalLinkProps(p.demo ? p.demo.url : p.repoUrl), 'aria-label': label }, ...titleWithArrow(p.title))),
+      h('p', { class: 'card-desc' }, p.description || T('noDesc')));
+
+    const meta = h('div', { class: 'card-meta' },
+      h('span', { title: p.categorySource === 'manual' ? T('catManual') : T('catAuto') }, CATEGORIES[p.category].label),
+      p.language && h('span', null, p.language),
+      code);
+
+    return h('article', { class: `card ${big ? 'card-big' : 'card-small'} bg-${p.color}` },
+      ...(big ? [text, meta, media] : [media, text, meta]));
   }
   function buildSkeleton() {
-    const sk = (w, hgt) => h('div', { class: 'sk', style: { width: w, height: hgt } });
-    return h('div', { class: 'card skeleton', 'aria-hidden': 'true' },
-      h('div', { class: 'card-body' },
-        sk('55%', '18px'), sk('100%', '12px'), sk('80%', '12px'),
-        h('div', { class: 'tags' }, sk('70px', '22px'), sk('80px', '22px')),
-        sk('40%', '12px')),
-      h('div', { class: 'card-actions' }, sk('100%', '30px')));
+    return h('div', { class: 'card card-small skeleton', 'aria-hidden': 'true' },
+      h('div', { class: 'card-media' }),
+      h('div', { class: 'card-text' }, h('div', { class: 'sk', style: { width: '55%' } }), h('div', { class: 'sk', style: { width: '90%' } })));
   }
 
   /* ---------------- Рендер ---------------- */
@@ -653,6 +626,7 @@
       default:
         if (a.featured !== b.featured) return a.featured ? -1 : 1;
         if (a.featured && b.featured && a.featuredRank !== b.featuredRank) return a.featuredRank - b.featuredRank;
+        if (!a.image !== !b.image) return a.image ? -1 : 1; // картки зі скрінами — вище
         return time(b) - time(a) || byName;
     }
   }
@@ -671,11 +645,13 @@
       btn.setAttribute('aria-pressed', String(active));
     }
 
-    const list = (state.category === 'all' ? searched : searched.filter((p) => p.category === state.category)).sort(compare);
+    // Без фільтрів у сітці лише ті, кого ще не показано вище (hero і великі картки)
+    const idle = state.category === 'all' && !words.length;
+    const list = (idle ? searched.filter((p) => !p.featured && !p.hero) : state.category === 'all' ? searched : searched.filter((p) => p.category === state.category)).sort(compare);
     els.grid.replaceChildren(...list.map((p) => state.cards.get(p.name)));
     els.grid.setAttribute('aria-busy', 'false');
 
-    if (list.length) { els.empty.hidden = true; return; }
+    if (list.length || (idle && state.projects.length)) { els.empty.hidden = true; return; }
     if (!state.projects.length) {
       showEmpty(T('emptyNoneT'), T('emptyNoneP'), null);
     } else {
@@ -766,7 +742,9 @@
   function applyData(data) {
     state.data = data;
     state.projects = buildProjects(data);
-    state.cards = new Map(state.projects.map((p) => [p.name, buildCard(p)]));
+    state.cards = new Map(state.projects.map((p) => [p.name, buildCard(p, false)]));
+    const top = state.projects.filter((p) => p.featured).sort((a, b) => a.featuredRank - b.featuredRank);
+    els.featured.replaceChildren(...top.map((p) => buildCard(p, true)));
     render();
   }
   async function refresh({ force = false } = {}) {
@@ -825,7 +803,7 @@
       const light = document.documentElement.getAttribute('data-theme') === 'light';
       themeBtn.setAttribute('aria-label', light ? T('themeDark') : T('themeLight'));
       const meta = $('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', light ? '#f4f5fa' : '#1b1d23');
+      if (meta) meta.setAttribute('content', light ? '#f3f2f7' : '#1b1d23');
     };
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -858,32 +836,6 @@
       if (document.visibilityState === 'visible' && state.data && isStale(state.data)) refresh();
     });
   }
-
-  /** Декоративний «графік активності» у hero (фіксований візерунок, не дані). */
-  function drawContrib() {
-    const g = $('#heroContrib');
-    if (!g) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const cols = 30, rows = 5, size = 11, step = 14.4, x0 = 24, y0 = 228;
-    let seed = 17;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    for (let c = 0; c < cols; c++) {
-      for (let r = 0; r < rows; r++) {
-        const v = rnd() * (0.55 + c / cols);
-        const rect = document.createElementNS(NS, 'rect');
-        rect.setAttribute('x', String(x0 + c * step));
-        rect.setAttribute('y', String(y0 + r * step));
-        rect.setAttribute('width', String(size));
-        rect.setAttribute('height', String(size));
-        rect.setAttribute('rx', '2.5');
-        if (v < 0.35) rect.setAttribute('class', 'l0');
-        else rect.setAttribute('opacity', v < 0.6 ? '0.3' : v < 0.85 ? '0.6' : '0.95');
-        rect.style.setProperty('--d', `${(c * 0.012).toFixed(3)}s`);
-        g.append(rect);
-      }
-    }
-  }
-
 
   /* ---------------- Порада дня / жарт ----------------
      Тексти лежать у tips.json — редагуйте їх там, код чіпати не треба. */
@@ -954,34 +906,6 @@
     card.classList.remove('is-loading');
   }
 
-  /* ---------------- Сітка на фоні йде за курсором ----------------
-     Працює на всій сторінці. Лише для миші/тачпада і без reduced-motion.
-     Плавно «доганяє» курсор і зупиняє анімацію, щойно дійшла. */
-  function initHeroPointer() {
-    const pattern = $('.bg-grid');
-    if (!pattern) return;
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const PARALLAX = 10; // максимальний зсув сітки, px
-    let tx = null, ty = null, cx = null, cy = null, raf = 0;
-    const rest = () => [innerWidth * 0.62, innerHeight * 0.45];
-    function step() {
-      const [dx, dy] = tx === null ? rest() : [tx, ty];
-      if (cx === null) [cx, cy] = rest();
-      cx += (dx - cx) * 0.14;
-      cy += (dy - cy) * 0.14;
-      pattern.style.setProperty('--mx', `${cx.toFixed(1)}px`);
-      pattern.style.setProperty('--my', `${cy.toFixed(1)}px`);
-      pattern.style.setProperty('--px', `${(((cx / innerWidth) - 0.5) * PARALLAX).toFixed(2)}px`);
-      pattern.style.setProperty('--py', `${(((cy / innerHeight) - 0.5) * PARALLAX).toFixed(2)}px`);
-      raf = Math.abs(dx - cx) + Math.abs(dy - cy) > 0.5 ? requestAnimationFrame(step) : 0;
-    }
-    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
-    window.addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; go(); }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { tx = ty = null; go(); });
-    window.addEventListener('blur', () => { tx = ty = null; go(); });
-  }
-
   /* ---------------- Перемикання мови ----------------
      Англійський текст лежить у самому HTML, український — в атрибутах data-uk
      (вміст) і data-uk-aria-label / -title / -placeholder / -content (атрибути). */
@@ -1016,6 +940,7 @@
   /* ---------------- Старт ---------------- */
   async function init() {
     els.grid = $('#grid');
+    els.featured = $('#featured');
     els.empty = $('#empty');
     els.notice = $('#notice');
     els.status = $('#status');
@@ -1025,8 +950,6 @@
     $('#year').textContent = String(new Date().getFullYear());
     applyStaticLang();
 
-    drawContrib();
-    initHeroPointer();
     initTips(); // не чекаємо: порада вантажиться паралельно з проєктами
     bindUI();
     showSkeletons();

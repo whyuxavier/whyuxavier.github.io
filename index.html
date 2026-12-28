@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of whyuxavier, a computer science teacher from Ukraine: educational projects, interactive games and useful tools. The catalogue is built automatically from public GitHub repositories.">
   <meta name="author" content="whyuxavier">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f5fa">
+  <meta name="theme-color" content="#f3f2f7">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
@@ -37,8 +37,7 @@
       if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
   </script>
-  <link rel="preconnect" href="https://fonts.cdnfonts.com">
-  <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/fixel-display">
+  <link rel="preload" href="fonts/FixelDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 <!-- BEGIN PLERDY CODE -->
 <script data-plerdy_code='1'>
@@ -58,7 +57,6 @@
 <!-- END PLERDY CODE -->
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
   <a class="skip-link" href="#projects" data-uk="Перейти до проєктів">Skip to projects</a>
 
   <header class="site-header">
@@ -69,16 +67,10 @@
       </a>
 
       <nav class="header-nav" aria-label="Main navigation" data-uk-aria-label="Основна навігація">
-        <a class="nav-link" href="https://github.com/whyuxavier" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span class="hide-sm">GitHub</span>
-          <span class="sr-only" data-uk="Профіль whyuxavier на GitHub">whyuxavier on GitHub</span>
-        </a>
-        <a class="nav-link" href="https://www.linkedin.com/in/%D0%BE%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80-%D0%BC%D1%80%D0%BE%D1%87%D0%BA%D0%BE-148062455/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm2.46 8.2h2.4V9.36c0-.22.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.28 0-1.85.7-2.17 1.2v.02h-.02l.02-.02V6.17H6.2c.03.68 0 7.22 0 7.22z"/></svg>
-          <span class="hide-sm">LinkedIn</span>
-          <span class="sr-only" data-uk="Профіль у LinkedIn">LinkedIn profile</span>
-        </a>
+        <a class="nav-link hide-sm" href="#projects" data-uk="Проєкти">Projects</a>
+        <a class="nav-link hide-sm" href="#about" data-uk="Про мене">About me</a>
+        <a class="icon-btn" href="https://github.com/whyuxavier" target="_blank" rel="noopener noreferrer" aria-label="whyuxavier on GitHub" data-uk-aria-label="Профіль whyuxavier на GitHub" title="GitHub"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/%D0%BE%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80-%D0%BC%D1%80%D0%BE%D1%87%D0%BA%D0%BE-148062455/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" data-uk-aria-label="Профіль у LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.53 0 1.18 0h13.64C15.47 0 16 .52 16 1.15v13.7c0 .63-.53 1.15-1.18 1.15H1.18C.53 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm2.46 8.2h2.4V9.36c0-.22.02-.43.08-.58.18-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.28 0-1.85.7-2.17 1.2v.02h-.02l.02-.02V6.17H6.2c.03.68 0 7.22 0 7.22z"/></svg></a>
         <button class="icon-btn" id="infoOpen" type="button" aria-label="Settings and info" data-uk-aria-label="Налаштування й інформація" aria-haspopup="dialog" title="Settings and info" data-uk-title="Налаштування й інформація">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         </button>
@@ -88,90 +80,26 @@
 
   <main>
     <!-- ===== HERO ===== -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="container hero-inner">
+    <section class="container" aria-labelledby="heroTitle">
+      <div class="hero">
         <div class="hero-text">
-          <h1 id="heroTitle" data-uk="Створюю освітні проєкти, інтерактивні ігри та корисні інструменти.">I build educational projects, interactive games and useful tools.</h1>
+          <h1 id="heroTitle" data-uk="Створюю освітні проєкти, ігри та інструменти">I build educational projects, games and tools</h1>
+          <p class="hero-lead" data-uk="Навчальні ігри, курси й програми, якими користуються на уроках інформатики.">Learning games, courses and apps used in computer science lessons.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <span data-uk="Дивитися проєкти">See projects</span>
-              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>
-            </a>
+            <a class="btn btn-fill" href="#projects"><span data-uk="Дивитися проєкти">See projects</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
+            <a class="btn btn-tint" href="https://whyuxavier.github.io/it-maysternia/" target="_blank" rel="noopener noreferrer"><span data-uk="ІТ-Майстерня">IT-Maysternia</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 3h7v7M13 3 4 12"/></svg></a>
           </div>
         </div>
-
-        <div class="hero-art">
-          <!-- Порада або жарт: змінюється при кожному відкритті сайту -->
-          <figure class="tip-card is-loading" id="tipCard">
-            <div class="tip-head">
-              <svg class="tip-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5h4M6.6 14.5h2.8M5.6 10.5c-1.2-.9-2.1-2.3-2.1-3.9a4.5 4.5 0 0 1 9 0c0 1.6-.9 3-2.1 3.9"/></svg>
-              <span id="tipKind">Tip of the day</span>
-              <button type="button" class="tip-next" id="tipNext" aria-label="Show another tip or joke" data-uk-aria-label="Показати іншу пораду або жарт" title="Another one" data-uk-title="Ще одну">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>
-              </button>
-            </div>
-            <p class="tip-text" id="tipText" aria-live="polite">Ctrl+Shift+P in VS Code opens the Command Palette — almost everything is there.</p>
-          </figure>
-
-          <svg class="hero-svg" viewBox="0 0 480 320" role="img" aria-labelledby="heroArtTitle heroArtDesc">
-            <title id="heroArtTitle">Illustration: a catalogue of GitHub repositories</title>
-            <desc id="heroArtDesc">A browser window with a GitHub API request, project cards of different categories and an activity chart.</desc>
-            <!-- вікно -->
-            <rect class="w-frame" x="8" y="8" width="464" height="304" rx="16"/>
-            <path class="w-bar" d="M8 24a16 16 0 0 1 16-16h432a16 16 0 0 1 16 16v20H8z"/>
-            <circle class="w-dot1" cx="30" cy="26" r="5"/><circle class="w-dot2" cx="47" cy="26" r="5"/><circle class="w-dot3" cx="64" cy="26" r="5"/>
-            <rect class="w-url" x="88" y="17" width="300" height="18" rx="9"/>
-            <text class="w-url-t" x="102" y="30">api.github.com/users/whyuxavier/repos</text>
-
-            <!-- код запиту -->
-            <g class="code a-code">
-              <rect class="code-bg" x="24" y="60" width="176" height="150" rx="10"/>
-              <text x="38" y="84"><tspan class="k">const</tspan> repos =</text>
-              <text x="38" y="102"><tspan class="k">await</tspan> <tspan class="f">fetch</tspan>(url)</text>
-              <text x="38" y="126"><tspan class="m">// auto categories</tspan></text>
-              <text x="38" y="144">repos.<tspan class="f">map</tspan>(r =&gt;</text>
-              <text x="50" y="162"><tspan class="f">classify</tspan>(r))</text>
-              <text x="38" y="186"><tspan class="f">render</tspan>(cards)<tspan class="caret">▍</tspan></text>
-            </g>
-
-            <!-- картки проєктів -->
-            <g class="card a-card1">
-              <rect class="card-bg" x="216" y="60" width="240" height="44" rx="10"/>
-              <circle class="c-edu-f" cx="234" cy="82" r="5"/>
-              <rect class="ln-strong" x="248" y="72" width="96" height="8" rx="4"/>
-              <rect class="ln" x="248" y="86" width="140" height="6" rx="3"/>
-              <rect class="pill-demo" x="404" y="73" width="40" height="18" rx="9"/>
-              <text class="pill-t" x="424" y="86" text-anchor="middle">Demo</text>
-            </g>
-            <g class="card a-card2">
-              <rect class="card-bg" x="216" y="114" width="240" height="44" rx="10"/>
-              <circle class="c-games-f" cx="234" cy="136" r="5"/>
-              <rect class="ln-strong" x="248" y="126" width="74" height="8" rx="4"/>
-              <rect class="ln" x="248" y="140" width="120" height="6" rx="3"/>
-              <path class="star-f" d="M420 128.5l2 4.1 4.5.6-3.3 3.2.8 4.4-4-2.1-4 2.1.8-4.4-3.3-3.2 4.5-.6z"/>
-              <rect class="ln" x="430" y="133" width="14" height="6" rx="3"/>
-            </g>
-            <g class="card a-card3">
-              <rect class="card-bg" x="216" y="168" width="240" height="44" rx="10"/>
-              <circle class="c-tools-f" cx="234" cy="190" r="5"/>
-              <rect class="ln-strong" x="248" y="180" width="110" height="8" rx="4"/>
-              <rect class="ln" x="248" y="194" width="88" height="6" rx="3"/>
-              <path class="code-ic" d="M412 184l-6 6 6 6M432 184l6 6-6 6M424 182l-4 16"/>
-            </g>
-
-            <!-- графік активності -->
-            <g class="contrib" id="heroContrib"></g>
-          </svg>
-        </div>
+        <a class="hero-shot" href="https://whyuxavier.github.io/it-maysternia/" target="_blank" rel="noopener noreferrer" aria-label="Open IT-Maysternia (new tab)" data-uk-aria-label="Відкрити ІТ-Майстерню (нова вкладка)">
+          <img src="shots/hero.webp" alt="" width="1400" height="1092" fetchpriority="high">
+        </a>
       </div>
-      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects" data-uk-aria-label="Прокрутити до проєктів">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 6 8 10.5 12.5 6"/></svg>
-      </a>
     </section>
 
     <!-- ===== ПРОЄКТИ ===== -->
     <section class="container projects" id="projects" aria-labelledby="projectsTitle" tabindex="-1">
-      <h2 id="projectsTitle" class="sr-only" data-uk="Проєкти">Projects</h2>
+      <h2 id="projectsTitle" data-uk="Проєкти">Projects</h2>
+      <div class="featured" id="featured"></div>
 
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Categories" data-uk-aria-label="Категорії" id="filters">
@@ -204,6 +132,33 @@
       <div id="notice" class="notice" hidden></div>
       <div class="grid" id="grid" aria-busy="true"></div>
       <div id="empty" class="empty" hidden></div>
+    </section>
+
+    <!-- ===== ПРО МЕНЕ ===== -->
+    <section class="container about" id="about" aria-labelledby="aboutTitle" tabindex="-1">
+      <div class="about-text">
+        <h2 id="aboutTitle" data-uk="Про мене">About me</h2>
+        <p data-uk="Я Олександр Мрочко, вчитель інформатики. Створюю ігри, курси й програми для своїх уроків і ділюся ними з учнями та колегами.">I am Oleksandr Mrochko, a computer science teacher from Ukraine. I make games, courses and apps for my lessons and share them with students and colleagues.</p>
+        <p data-uk="Найважливіше для мене — зацікавити кожну дитину, щоб вона вільно почувалася в цифровому середовищі.">What matters most to me is getting every child interested, so they feel at home in the digital world.</p>
+        <figure class="tip-card is-loading" id="tipCard">
+          <div class="tip-head">
+            <svg class="tip-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 12.5h4M6.6 14.5h2.8M5.6 10.5c-1.2-.9-2.1-2.3-2.1-3.9a4.5 4.5 0 0 1 9 0c0 1.6-.9 3-2.1 3.9"/></svg>
+            <span id="tipKind">Tip of the day</span>
+            <button type="button" class="tip-next" id="tipNext" aria-label="Show another tip or joke" data-uk-aria-label="Показати іншу пораду або жарт" title="Another one" data-uk-title="Ще одну">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>
+            </button>
+          </div>
+          <p class="tip-text" id="tipText" aria-live="polite">Ctrl+Shift+P in VS Code opens the Command Palette — almost everything is there.</p>
+        </figure>
+      </div>
+      <div class="edu">
+        <h3 data-uk="Освіта й досягнення">Education and achievements</h3>
+        <ol>
+            <li><time>2026</time><div><b data-uk="Кандидат у тренери з упровадження старшої профільної школи, навчання триває">Trainer candidate for Ukraine’s specialised upper secondary school reform, in progress</b><span data-uk="Програма МОН і LEARN">Ministry of Education and LEARN programme</span></div></li>
+            <li><time>2025</time><div><b data-uk="Магістр, професійна освіта">Master’s degree, Vocational Education</b><span data-uk="Луцький національний технічний університет">Lutsk National Technical University</span></div></li>
+            <li><time>2024</time><div><b data-uk="Бакалавр, середня освіта">Bachelor’s degree, Secondary Education</b><span data-uk="Луцький національний технічний університет">Lutsk National Technical University</span></div></li>
+        </ol>
+      </div>
     </section>
   </main>
 
@@ -243,7 +198,6 @@
         &lt;li&gt;Натисніть на картку — відкриється живе демо, якщо воно є, або репозиторій із кодом.&lt;/li&gt;
         &lt;li&gt;Кнопка «Код» на кожній картці завжди веде на GitHub.&lt;/li&gt;
         &lt;li&gt;Категорію визначено автоматично за назвою, описом і темами (topics) репозиторію; автор може задати її вручну.&lt;/li&gt;
-        &lt;li&gt;Кнопка «Відкрити» з’являється лише тоді, коли в проєкту є живий сайт.&lt;/li&gt;
         &lt;li&gt;Зірки — справжні дані GitHub. Щоб поставити зірку, відкрийте репозиторій на GitHub.&lt;/li&gt;
         &lt;li&gt;Дані кешуються на 30 хвилин; кнопка ↻ завантажує свіжі.&lt;/li&gt;
       &lt;/ul&gt;">
@@ -253,7 +207,6 @@
         <li>Click a card to open the live demo, if there is one, or the repository with the code.</li>
         <li>The “Code” button on every card always leads to GitHub.</li>
         <li>The category is detected automatically from the repository name, description and topics; the author can also set it manually.</li>
-        <li>The “Open” button appears only when the project has a live site.</li>
         <li>Stars are real GitHub data. To star a project, open its repository on GitHub.</li>
         <li>Data is cached for 30 minutes; the ↻ button loads fresh data.</li>
       </ul>

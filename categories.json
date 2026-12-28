@@ -13,52 +13,138 @@
   "projects": {
     "it-maysternia": {
       "category": "education",
-      "featured": true,
-      "description_en": "IT-Maysternia — a catalogue of educational games, quests and trainers for kids"
+      "hero": true,
+      "title": "ІТ-Майстерня",
+      "title_en": "IT-Maysternia",
+      "description_en": "Educational games, quests and trainers in computer science for grades 1–12",
+      "image": "shots/it-maysternia.webp"
     },
-    "pc-transfer": {
-      "category": "other",
+    "python-maysternia": {
       "featured": true,
-      "description_en": "Data Transfer — copy folders between computers over a local network"
+      "color": "sky",
+      "title": "Python Майстерня",
+      "title_en": "Python Workshop",
+      "description_en": "Online Python editor with files, a console, tkinter and turtle",
+      "image": "shots/python-maysternia.webp"
+    },
+    "learn-web": {
+      "featured": true,
+      "color": "peach",
+      "title": "Веб-програмування",
+      "title_en": "Web Programming",
+      "description_en": "Interactive course on HTML, CSS and JavaScript with a code editor and live preview",
+      "image": "shots/learn-web.webp"
+    },
+    "learn-python-8": {
+      "featured": true,
+      "color": "mint",
+      "title": "Python з нуля, 8 клас",
+      "title_en": "Python from Scratch, Grade 8",
+      "description_en": "23 lessons: conditions, loops, tkinter windows and your own ping-pong",
+      "image": "shots/learn-python-8.webp"
+    },
+    "pc-class": {
+      "category": "tools",
+      "featured": true,
+      "color": "lilac",
+      "title": "PC Class",
+      "title_en": "PC Class",
+      "description_en": "See classroom screens, control PCs, send files and collect work",
+      "image": "shots/pc-class.webp"
+    },
+    "learn-roblox": {
+      "featured": true,
+      "color": "butter",
+      "title": "Roblox Studio",
+      "title_en": "Roblox Studio",
+      "description_en": "30 lessons from the first block to your own game",
+      "image": "shots/learn-roblox.webp"
+    },
+    "pastka": {
+      "featured": true,
+      "color": "pink",
+      "title": "Пастка",
+      "title_en": "The Trap",
+      "description_en": "Party quiz: invent a believable lie and spot the truth",
+      "image": "shots/pastka.webp"
+    },
+    "html-maysternia": {
+      "title": "HTML Майстерня",
+      "title_en": "HTML Workshop",
+      "description_en": "Online HTML, CSS and JavaScript editor with a block builder",
+      "image": "shots/html-maysternia.webp"
+    },
+    "learn-python-7": {
+      "title": "Python з нуля, 7 клас",
+      "title_en": "Python from Scratch, Grade 7",
+      "description_en": "21 lessons from print() to loops, functions and graphics",
+      "image": "shots/learn-python-7.webp"
+    },
+    "learn-python-9": {
+      "title": "Python з нуля, 9 клас",
+      "title_en": "Python from Scratch, Grade 9",
+      "description_en": "20 lessons: lists, dictionaries, files, error handling and your own game",
+      "image": "shots/learn-python-9.webp"
+    },
+    "pc-cleaner": {
+      "title": "PC Cleaner",
+      "title_en": "PC Cleaner",
+      "description_en": "Removes unwanted games, programs and .exe files from school PCs",
+      "image": "shots/pc-cleaner.webp"
+    },
+    "cat-detective": {
+      "title": "Шерлок Мурз",
+      "title_en": "Sherlock Purr",
+      "description_en": "Pixel cat detective: 25 cases with interrogations and logic grids",
+      "image": "shots/cat-detective.webp"
+    },
+    "ai-invaders": {
+      "title": "AI Invaders",
+      "title_en": "AI Invaders",
+      "description_en": "8-bit space shooter: Claude vs ChatGPT",
+      "image": "shots/ai-invaders.webp"
+    },
+    "pixelka": {
+      "title": "Пікселька",
+      "title_en": "Pixelka",
+      "description_en": "Pixel art editor from 8×8 to 64×64 with PNG export",
+      "image": "shots/pixelka.webp"
+    },
+    "qr-creator": {
+      "title": "Генератор QR-кодів",
+      "title_en": "QR Code Generator",
+      "description_en": "Turns links into QR codes and saves them as PNG",
+      "image": "shots/qr-creator.webp"
+    },
+    "qr-scanner": {
+      "title": "Сканер QR-кодів",
+      "title_en": "QR Code Scanner",
+      "description_en": "Reads QR codes from a textbook with a laptop camera",
+      "image": "shots/qr-scanner.webp"
+    },
+    "qr-scanner-extension": {
+      "title": "QR-сканер для браузера",
+      "title_en": "QR Scanner Extension",
+      "description_en": "Reads QR codes right on a web page in Chrome and Edge",
+      "image": "shots/qr-scanner-extension.webp"
+    },
+    "pic-vote": {
+      "title": "Голосування за картинки",
+      "title_en": "Picture Voting",
+      "description_en": "Star voting for pictures in a Telegram channel",
+      "image": "shots/pic-vote.webp"
     },
     "takt-type": {
       "category": "other",
-      "featured": false
-    },
-    "tochka-svyatkuvannya": {
-      "category": "other",
-      "featured": false,
-      "description_en": "Holiday quiz “Celebration Point”"
-    },
-    "learn-python-7": {
-      "description_en": "Course “Python from Scratch. Grade 7” — 21 lessons from print() to loops, functions and turtle, with auto-checking and a final test"
-    },
-    "learn-python-8": {
-      "description_en": "Course “Python. Grade 8” — 17 lessons: conditions, loops, tkinter window apps and your own ping-pong"
-    },
-    "learn-python-9": {
-      "description_en": "Course “Python. Grade 9” — 17 lessons: lists, strings, dictionaries, files, error handling, tkinter and your own game"
-    },
-    "learn-web": {
-      "description_en": "Interactive web programming course: HTML, CSS and JavaScript"
+      "title": "Такт",
+      "title_en": "Takt",
+      "description_en": "Typing trainer that follows YouTube subtitles",
+      "image": "shots/takt-type.webp"
     },
     "bor_alert": {
-      "description_en": "Telegram bot that reports air threats for the city of Boryspil"
-    },
-    "pixelka": {
-      "description_en": "Pixelka — pixel art editor"
-    },
-    "qr-creator": {
-      "description_en": "QR code generator"
-    },
-    "keyboard-academy": {
-      "description_en": "Keyboard Academy — typing trainer with Ukrainian and English layouts"
-    },
-    "ai-invaders": {
-      "description_en": "Game “AI Invaders” — 8-bit Space Invaders: Claude vs ChatGPT"
-    },
-    "pic-vote": {
-      "description_en": "Picture voting with star ratings"
+      "title": "Бориспіль | Монітор",
+      "title_en": "Boryspil | Monitor",
+      "description_en": "Telegram alerts about air threats for the city of Boryspil"
     }
   },
   "keywords": {
